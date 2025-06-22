@@ -36,19 +36,19 @@ impl ShouldPrint for () {
     }
 }
 
-impl<'nvml> ShouldPrint for Device<'nvml> {
+impl ShouldPrint for Device<'_> {
     fn should_print(&self) -> bool {
         false
     }
 }
 
-impl<'nvml> ShouldPrint for Unit<'nvml> {
+impl ShouldPrint for Unit<'_> {
     fn should_print(&self) -> bool {
         false
     }
 }
 
-impl<'nvml> ShouldPrint for EventSet<'nvml> {
+impl ShouldPrint for EventSet<'_> {
     fn should_print(&self) -> bool {
         false
     }
@@ -65,7 +65,7 @@ impl ShouldPrint for [i8; 16] {}
 impl ShouldPrint for Vec<ProcessInfo> {}
 impl ShouldPrint for Vec<ProcessUtilizationSample> {}
 impl ShouldPrint for Vec<PerformanceState> {}
-impl<'nvml> ShouldPrint for Vec<Device<'nvml>> {}
+impl ShouldPrint for Vec<Device<'_>> {}
 impl ShouldPrint for Vec<u32> {}
 impl ShouldPrint for Vec<u64> {}
 impl ShouldPrint for Vec<Sample> {}
@@ -94,7 +94,7 @@ impl ShouldPrint for ThrottleReasons {}
 impl ShouldPrint for ViolationTime {}
 impl ShouldPrint for AccountingStats {}
 impl ShouldPrint for EventTypes {}
-impl<'nvml> ShouldPrint for EventData<'nvml> {}
+impl ShouldPrint for EventData<'_> {}
 impl ShouldPrint for FansInfo {}
 impl ShouldPrint for LedState {}
 impl ShouldPrint for PsuInfo {}

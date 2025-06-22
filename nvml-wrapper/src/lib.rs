@@ -92,6 +92,8 @@ for every NVML data structure.
 
 #![recursion_limit = "1024"]
 #![allow(non_upper_case_globals)]
+// Docs are often copied from Nvidia headers and contain line wraps inside lists, in practice it renders correctly on docs.rs
+#![allow(clippy::doc_lazy_continuation, clippy::doc_overindented_list_items)]
 
 extern crate libloading;
 extern crate nvml_wrapper_sys as ffi;

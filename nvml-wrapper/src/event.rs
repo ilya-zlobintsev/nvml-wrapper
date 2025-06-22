@@ -39,7 +39,7 @@ pub struct EventSet<'nvml> {
     pub nvml: &'nvml Nvml,
 }
 
-unsafe impl<'nvml> Send for EventSet<'nvml> {}
+unsafe impl Send for EventSet<'_> {}
 
 impl<'nvml> EventSet<'nvml> {
     /**
@@ -139,7 +139,7 @@ impl<'nvml> EventSet<'nvml> {
 
 /// This `Drop` implementation ignores errors! Use the `.release_events()`
 /// method on the `EventSet` struct if you care about handling them.
-impl<'nvml> Drop for EventSet<'nvml> {
+impl Drop for EventSet<'_> {
     #[doc(alias = "nvmlEventSetFree")]
     fn drop(&mut self) {
         unsafe {
@@ -189,7 +189,7 @@ mod test {
             .expect("registration");
 
         let data = match set.wait(10_000) {
-            Err(NvmlError::Timeout) => return (),
+            Err(NvmlError::Timeout) => return,
             Ok(d) => d,
             _ => panic!("An error other than `Timeout` occurred"),
         };

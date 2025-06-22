@@ -43,8 +43,8 @@ pub struct Unit<'nvml> {
     nvml: &'nvml Nvml,
 }
 
-unsafe impl<'nvml> Send for Unit<'nvml> {}
-unsafe impl<'nvml> Sync for Unit<'nvml> {}
+unsafe impl Send for Unit<'_> {}
+unsafe impl Sync for Unit<'_> {}
 
 assert_impl_all!(Unit: Send, Sync);
 
